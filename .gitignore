@@ -1,0 +1,15 @@
+
+# Ignorar banco de dados local
+dbdata/
+*.db
+*.sqlite
+*.sqlite3
+
+# Ignorar arquivos temporários e de cache
+__pycache__/
+*.pyc
+*.log
+
+# Ignorar arquivos do VSCode
+.vscode/
+

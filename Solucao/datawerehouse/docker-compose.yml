@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  data_warehouse:
+    image: postgres:16
+    container_name: data_warehouse
+    environment:
+      POSTGRES_USER: data_engineer
+      POSTGRES_PASSWORD: senha123
+      POSTGRES_DB: data_warehouse
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./dbdata:/var/lib/postgresql/data
+      - ../datalake:/datalake
+    networks:
+      - banvic_default
+      - datawarehouse_network
+
+networks:
+  datawarehouse_network:
+    driver: bridge
+  banvic_default:
+    external: true
